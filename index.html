@@ -3,212 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mock Exam</title>
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="only light">
+<title>Mock exams</title>
 <style>
-:root{--bg:#0b0f14;--pn:#141a22;--pn2:#1b232e;--ln:#26303d;--tx:#f2f5f8;--mu:#8b98a8;--g:#34d399;--r:#f87171;--y:#fbbf24}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:8px;background:var(--pn2);padding:9px 16px;min-height:42px}
-button:disabled{opacity:.45;cursor:default}
-button.pri{background:var(--ac);color:#0b0f14;font-weight:700}
-button.on,button[aria-pressed="true"]{background:var(--ac);color:#0b0f14;font-weight:600}
-input,textarea,select{background:#0b0f14;border:1.5px solid var(--ln);border-radius:8px;padding:9px 11px}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac)}
-.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
-header{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-header h1{font-size:26px;font-weight:650;margin:0}
-header span{color:var(--mu);font-size:14px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px;margin-bottom:16px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.9px;color:var(--mu);margin:0 0 12px;font-weight:650}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.mu{color:var(--mu)}
-.big{font-size:clamp(26px,5vw,44px);font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stat{background:var(--pn2);border-radius:10px;padding:12px}
-.stat b{display:block;font-size:22px}
-.stat span{color:var(--mu);font-size:13px}
-.hide{display:none!important}
-table{width:100%;border-collapse:collapse}
-td,th{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:left}
-th{color:var(--mu);font-weight:600;font-size:13px}
-svg text{fill:var(--mu);font-size:11px}
-
-:root{--ac:#fbbf24}
-.paper{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.paper:last-child{border-bottom:0}
-.paper b{display:block}
-textarea.src{width:100%;min-height:320px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.clock{font-size:clamp(40px,9vw,72px);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
-.clock.warn{color:var(--y)}.clock.out{color:var(--r)}
-.qs{white-space:pre-wrap;background:var(--pn2);border-radius:10px;padding:16px;margin:12px 0;font-size:17px;line-height:1.6}
-.notes{width:100%;min-height:200px}
-.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.side pre{white-space:pre-wrap;background:var(--pn2);border-radius:10px;padding:14px;margin:0;font:15px/1.55 inherit;min-height:80px}
-.mk{width:90px;text-align:center}
-.band{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--pn2);font-weight:600}
-@media (max-width:700px){.side{grid-template-columns:1fr}}
+html{color-scheme:only light}
+body{margin:0;background:#fff;color:#111;font:16px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:28px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px}
+p{margin:6px 0}
+.muted{color:#555}
+.small{font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3f3f3;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+button{font:inherit;padding:7px 14px;border:1px solid #333;background:#fff;cursor:pointer;border-radius:3px}
+button.main{background:#111;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+input[type=number],input[type=text],textarea{font:inherit;padding:5px 7px;border:1px solid #999;border-radius:3px}
+input[type=number]{width:80px}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.paper{border:1px solid #ccc;padding:12px 14px;margin:10px 0}
+.paper h3{margin:0 0 4px;font-size:1.05rem}
+.paper .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.file{background:#f6f6f6;padding:6px 8px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;word-break:break-all;margin:4px 0}
+.clock{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#sit .total{font-size:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #ccc;padding-bottom:8px}
+#sit .partname{font-size:1.4rem;margin:22px 0 4px}
+#sit .big{font-size:4.2rem;line-height:1.1;margin:6px 0}
+.amber{color:#a35a00}
+.red{color:#c00}
+.green{color:#1a7a2e}
+.bar{height:8px;background:#eee;margin:10px 0 18px}
+.bar div{height:100%;background:#111;width:0}
+.pick{display:flex;gap:10px;margin:14px 0}
+.pick button{padding:14px 26px;font-size:1.1rem}
+label{display:inline-flex;gap:6px;align-items:center;margin-right:14px}
+.hide{display:none}
+.note{border-left:3px solid #111;padding:4px 10px;margin:12px 0;background:#fafafa}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><h1>Mock Exam</h1><span>past papers under real time pressure, then mark yourself</span></header>
+<main>
 
 <section id="home">
- <div class="card">
-  <h2>Papers</h2>
-  <div id="papers"></div>
-  <div class="row" style="margin-top:14px"><button class="pri" id="newBtn">Add a paper</button></div>
- </div>
- <div class="card">
-  <h2>Recent attempts</h2>
-  <div id="attempts" class="mu">No attempts yet.</div>
- </div>
+<h1>Mock exams</h1>
+<p class="muted">Sit the paper on paper, with a pen, exactly as in the exam. This page only runs the clock and records your marks. It doesn't show any questions, so a paper stays unseen until you open the PDF.</p>
+<p id="countdown" class="small"></p>
+
+<h2>Papers</h2>
+<div id="papers"></div>
+
+<h2>Your attempts</h2>
+<div id="history"></div>
+<p class="row small"><button id="csv">Download attempts (CSV)</button> <button id="clear">Delete all attempts</button></p>
+
+<h2>Add another paper</h2>
+<p class="small muted">For past papers you download from Brightspace. One section per block. Write <code>(choose 1)</code> if you pick one question from that section; leave it out if all questions are compulsory. Each question line lists its part weights in %.</p>
+<p><input type="text" id="cTitle" placeholder="e.g. EC3613 2024-25 paper" style="width:100%"></p>
+<p><label>Minutes <input type="number" id="cMins" value="120" min="10"></label></p>
+<textarea id="cSpec">Section A (choose 1)
+Q1: 20, 15
+Q2: 10, 20, 5
+Section B
+Q1: 30
+Q2: 35, 30</textarea>
+<p><button id="cAdd">Add paper</button> <span id="cMsg" class="small"></span></p>
 </section>
 
-<section id="edit" class="hide">
- <div class="card">
-  <h2>Paper</h2>
-  <p class="mu" style="margin-top:0">Write or paste the paper in this layout. Each section starts with <b>===</b>, then its name, minutes and marks. Put the model answer after <b>--- answer</b>. You can leave the answer blank and fill it in later.</p>
-  <textarea class="src" id="src" spellcheck="false"></textarea>
-  <div class="row" style="margin-top:12px">
-   <button class="pri" id="saveBtn">Save</button>
-   <button id="cancelBtn">Cancel</button>
-   <button id="delBtn" style="margin-left:auto">Delete paper</button>
-  </div>
-  <p id="err" style="color:var(--r)"></p>
- </div>
+<section id="setup" class="hide">
+<h1 id="sTitle"></h1>
+<p id="sMeta" class="muted"></p>
+<div class="note small" id="sFiles"></div>
+<table id="sTable"></table>
+<p><label><input type="checkbox" id="reserve" checked> Keep the last 10 minutes for checking (part budgets use 110 of 120 min)</label></p>
+<p><label><input type="checkbox" id="beep" checked> Beep when a part runs over its budget</label></p>
+<p class="small muted">Space or N moves to the next part. Times are measured from the clock, so locking the screen or switching tabs doesn't break them.</p>
+<p><button class="main" id="go">Start the clock</button> <button id="back1">Back</button></p>
 </section>
 
-<section id="run" class="hide">
- <div class="card">
-  <div class="row" style="justify-content:space-between"><b id="runTitle"></b><span class="mu" id="runSec"></span></div>
-  <div class="clock" id="clock">0:00</div>
-  <div class="mu" style="text-align:center" id="runMeta"></div>
-  <div class="qs" id="runQs"></div>
-  <h2 style="margin-top:16px">Your answer (optional: you can write on paper instead)</h2>
-  <textarea class="notes" id="runNotes" placeholder="Type here, or write by hand and use this for key points."></textarea>
-  <div class="row" style="margin-top:12px">
-   <button class="pri" id="doneSec">Finish section</button>
-   <span class="mu" id="runHint">Time keeps running if you leave the page.</span>
-  </div>
- </div>
+<section id="sit" class="hide">
+<div class="total"><span id="tTitle"></span><span>Time left <b class="clock" id="tLeft"></b></span><span id="tPace"></span></div>
+<div id="sitBody"></div>
 </section>
 
 <section id="mark" class="hide">
- <div class="card">
-  <h2 id="markTitle">Mark yourself</h2>
-  <p class="mu" style="margin-top:0">Compare your answer with the model answer and give yourself a mark for each section. Be harsh: an examiner would be.</p>
-  <div id="markList"></div>
-  <div class="row" style="margin-top:14px"><button class="pri" id="markSave">Save marks</button></div>
- </div>
+<h1 id="mTitle"></h1>
+<p id="mMeta" class="muted"></p>
+<div class="note small" id="mFiles"></div>
+<p class="small">Mark each part out of its weight, strictly, against the solution. If you don't have a solution yet, save it now and mark it later from "Your attempts".</p>
+<table id="mTable"></table>
+<p id="mTotal"></p>
+<p><button class="main" id="mSave">Save marks</button> <button id="mLater">Save, mark later</button></p>
 </section>
 
-<section id="result" class="hide">
- <div class="card" style="text-align:center">
-  <div class="mu" id="resTitle"></div>
-  <div class="clock" id="resPct"></div>
-  <div><span class="band" id="resBand"></span></div>
-  <div class="stats" id="resStats" style="margin-top:18px;text-align:left"></div>
-  <div class="row" style="justify-content:center;margin-top:18px"><button class="pri" id="resHome">Back to papers</button></div>
- </div>
-</section>
-</div>
-
+</main>
 <script>
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
-const KEY='mockexam.v1';
-let D;try{D=JSON.parse(localStorage.getItem(KEY))||null;}catch(e){D=null;}
-const SAMPLE=`Title: Sample paper (macro)
+const BASE = "Documents/Degree (Uni)/Year 3/";
+const BUILTIN = [
+  {id:"ec3623-past", module:"EC3623 Advanced Macro", name:"Past paper 2025-26 (old code EC3603)", exam:"2027-01-13", plan:"Sit Wed 30 Dec, redo Mon 11 Jan", mins:120,
+   paper:"EC3623 Advanced Macro/06 Past paper and mock/01 EC3603 Past paper 2025-26.pdf",
+   sol:"EC3623 Advanced Macro/06 Past paper and mock/02 EC3603 Past paper 2025-26 solution.pdf",
+   sections:[{name:"Section A", pick:1, qs:[{n:"Q1",p:[20,15]},{n:"Q2",p:[20,15]}]},
+             {name:"Section B", pick:1, qs:[{n:"Q1",p:[15,10,10]},{n:"Q2",p:[15,10,10]}]},
+             {name:"Section C", pick:1, qs:[{n:"Q1",p:[30]},{n:"Q2",p:[30]}]}]},
+  {id:"ec3623-mock", module:"EC3623 Advanced Macro", name:"Mock paper", exam:"2027-01-13", plan:"Sit Fri 8 Jan", mins:120,
+   paper:"EC3623 Advanced Macro/06 Past paper and mock/03 EC3623 Mock paper.pdf", sol:null,
+   sections:[{name:"Section A", pick:1, qs:[{n:"Q1",p:[20,15]},{n:"Q2",p:[10,20,5]}]},
+             {name:"Section B", pick:1, qs:[{n:"Q1",p:[10,20,5]},{n:"Q2",p:[10,20,5]}]},
+             {name:"Section C", pick:1, qs:[{n:"Q1",p:[30]},{n:"Q2",p:[30]}]}]},
+  {id:"ec3613-mock1", module:"EC3613 Economics of Information", name:"Mock exam 1", exam:"2027-01-20", plan:"Sit Mon 28 Dec", mins:120,
+   paper:"EC3613 Economics of Information/Week 11/EC3613MockExam1.pdf", sol:null,
+   sections:[{name:"All questions", pick:0, qs:[{n:"Q1",p:[5,5,10,10]},{n:"Q2",p:[7.5,7.5,7.5,7.5]},{n:"Q3",p:[10,10,10,10]}]}]},
+  {id:"ec3613-mock2", module:"EC3613 Economics of Information", name:"Mock exam 2", exam:"2027-01-20", plan:"Sit Sat 16 Jan", mins:120,
+   paper:"EC3613 Economics of Information/Week 11/EC3613MockExam2.pdf", sol:null,
+   sections:[{name:"All questions", pick:0, qs:[{n:"Q1",p:[5,5,10,10]},{n:"Q2",p:[5,5,10,10]},{n:"Q3",p:[10,10,10,10]}]}]}
+];
+const EXAMS = [["EC3623 Advanced Macro","2027-01-13"],["EC3613 Economics of Information","2027-01-20T09:30"]];
 
-=== Section A: short answers | 20 | 20
-1. Explain why the LM curve slopes upwards. (10 marks)
-2. What happens to output and the interest rate in the IS-LM model when government spending rises? (10 marks)
---- answer
-1. Higher output raises money demand. With a fixed money supply, the interest rate has to rise to bring money demand back down, so equilibrium points in the money market have higher r at higher Y.
-2. IS shifts right. Output rises and the interest rate rises. The higher interest rate crowds out some private investment, so output rises by less than the simple multiplier suggests.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {get(k, d){try{const v = JSON.parse(localStorage.getItem(k)); return v ?? d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+const K = {att:"mx2-attempts", custom:"mx2-custom", live:"mx2-live"};
+const papers = () => BUILTIN.concat(store.get(K.custom, []));
+const paperById = id => papers().find(p => p.id === id);
+const mmss = ms => { const neg = ms < 0; ms = Math.abs(ms); const s = Math.round(ms / 1000); return (neg ? "−" : "") + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const mins = ms => (ms / 60000).toFixed(1);
+const fmtW = w => (Math.round(w * 10) / 10) + "%";
+const band = p => p >= 70 ? "First" : p >= 60 ? "2:1" : p >= 50 ? "2:2" : p >= 40 ? "Third" : "Fail";
+const totalWeight = p => p.sections.reduce((t, s) => t + (s.pick ? Math.max(...s.qs.map(q => q.p.reduce((a, b) => a + b, 0))) : s.qs.reduce((a, q) => a + q.p.reduce((x, y) => x + y, 0), 0)), 0);
+function show(id){ for (const s of ["home","setup","sit","mark"]) $(s).classList.toggle("hide", s !== id); scrollTo(0, 0); }
 
-=== Section B: essay | 40 | 30
-3. "Monetary policy is ineffective in a liquidity trap." Discuss. (30 marks)
---- answer
-Define a liquidity trap (nominal rate at the lower bound, flat LM). Conventional rate cuts cannot lower r, so a money supply increase does not shift equilibrium. Fiscal policy is fully effective because there is no crowding out. Discuss unconventional tools: forward guidance, QE, raising expected inflation to lower the real rate. Conclude with evidence (Japan, post-2008).`;
-if(!D)D={papers:[{id:'p'+Date.now(),src:SAMPLE}],attempts:[]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
-
-function parse(src){
- const lines=src.replace(/\r/g,'').split('\n');let title='Untitled paper';const secs=[];let cur=null,mode='q';
- for(const l of lines){
-  const t=l.match(/^\s*title\s*:\s*(.+)$/i);if(t&&!cur){title=t[1].trim();continue;}
-  const h=l.match(/^\s*===\s*(.+?)\s*\|\s*(\d+(?:\.\d+)?)\s*\|\s*(\d+(?:\.\d+)?)\s*$/);
-  if(h){cur={name:h[1],min:+h[2],marks:+h[3],q:'',a:''};secs.push(cur);mode='q';continue;}
-  if(/^\s*---\s*answer\s*$/i.test(l)){mode='a';continue;}
-  if(cur)cur[mode]+=l+'\n';
- }
- secs.forEach(s=>{s.q=s.q.trim();s.a=s.a.trim();});
- return{title,secs};
-}
-const show=id=>['home','edit','run','mark','result'].forEach(x=>$(x).classList.toggle('hide',x!==id));
-function band(p){return p>=70?'First':p>=60?'2:1':p>=50?'2:2':p>=40?'Third':'Fail';}
-
+/* ---------- home ---------- */
 function home(){
- show('home');
- $('papers').innerHTML=D.papers.map(p=>{const P=parse(p.src),mins=P.secs.reduce((a,s)=>a+s.min,0),marks=P.secs.reduce((a,s)=>a+s.marks,0),at=D.attempts.filter(a=>a.pid===p.id),best=at.length?Math.max(...at.map(a=>a.pct)):null;
-  return`<div class="paper"><div><b>${esc(P.title)}</b><span class="mu">${P.secs.length} section${P.secs.length===1?'':'s'} · ${mins} min · ${marks} marks${best===null?'':' · best '+best+'%'}</span></div><div class="row"><button data-ed="${p.id}">Edit</button><button class="pri" data-go="${p.id}" ${P.secs.length?'':'disabled'}>Start</button></div></div>`;}).join('')||'<p class="mu">No papers yet.</p>';
- const at=D.attempts.slice(-12).reverse();
- $('attempts').innerHTML=at.length?`<table><tr><th>Date</th><th>Paper</th><th>Score</th><th>Time used</th></tr>${at.map(a=>`<tr><td>${new Date(a.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td><td>${esc(a.title)}</td><td>${a.pct}% <span class="mu">${band(a.pct)}</span></td><td>${mmss(a.used)} of ${mmss(a.allowed)}</td></tr>`).join('')}</table>`:'No attempts yet.';
+  const now = new Date();
+  $("countdown").textContent = EXAMS.map(([m, d]) => `${m}: ${Math.max(0, Math.ceil((new Date(d) - now) / 864e5))} days to the exam`).join(" · ");
+  $("papers").innerHTML = papers().map(p => {
+    const n = store.get(K.att, []).filter(a => a.paper === p.id).length;
+    return `<div class="paper"><h3>${esc(p.module)}: ${esc(p.name)}</h3>
+      <p class="small muted">${p.mins} minutes · ${p.sections.map(s => `${esc(s.name)}${s.pick ? " (choose 1 of " + s.qs.length + ")" : ""}`).join(" · ")}${p.plan ? " · " + esc(p.plan) : ""}${n ? ` · ${n} attempt${n > 1 ? "s" : ""}` : ""}</p>
+      <div class="row"><button class="main" data-open="${p.id}">Sit this paper</button>${p.custom ? `<button data-del="${p.id}">Remove</button>` : ""}</div></div>`;
+  }).join("");
+  history();
+  const live = store.get(K.live, null);
+  if (live) { if (confirm("You have a sit in progress. Carry on with it?")) return resume(live); store.set(K.live, null); }
+  show("home");
 }
-$('papers').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),go=e.target.closest('[data-go]');if(ed)edit(ed.dataset.ed);if(go)start(go.dataset.go);});
-
-let editing=null;
-function edit(id){editing=id;const p=D.papers.find(x=>x.id===id);$('src').value=p?p.src:'Title: \n\n=== Section A | 45 | 40\n\n--- answer\n';$('err').textContent='';$('delBtn').classList.toggle('hide',!p);show('edit');$('src').focus();}
-$('newBtn').onclick=()=>edit(null);
-$('cancelBtn').onclick=home;
-$('saveBtn').onclick=()=>{const src=$('src').value,P=parse(src);if(!P.secs.length){$('err').textContent='No sections found. Each section needs a line like: === Section A | 45 | 40';return;}
- const p=D.papers.find(x=>x.id===editing);if(p)p.src=src;else D.papers.push({id:'p'+Date.now(),src});save();home();};
-$('delBtn').onclick=()=>{if(!confirm('Delete this paper? Its attempts stay in your history.'))return;D.papers=D.papers.filter(x=>x.id!==editing);save();home();};
-
-/* ---------- sitting the paper ---------- */
-let R=null,tm=null;
-function start(id){
- const p=D.papers.find(x=>x.id===id),P=parse(p.src);
- R={pid:id,P,i:0,notes:[],used:[],t0:Date.now(),secEnd:0};startSec();show('run');
+function history(){
+  const at = store.get(K.att, []).slice().reverse();
+  if (!at.length) { $("history").innerHTML = `<p class="muted small">None yet.</p>`; return; }
+  $("history").innerHTML = `<table><tr><th>Date</th><th>Paper</th><th class="num">Time used</th><th class="num">Score</th><th>Band</th><th></th></tr>` +
+    at.map(a => { const p = paperById(a.paper); const sc = score(a);
+      return `<tr><td>${new Date(a.date).toLocaleDateString("en-GB", {day:"numeric", month:"short"})}</td><td>${esc(p ? p.module.split(" ")[0] + " " + p.name : a.paper)}</td>
+      <td class="num">${mins(a.parts.reduce((t, x) => t + x.ms, 0))} min</td>
+      <td class="num">${sc == null ? "–" : sc.toFixed(1) + "%"}</td><td>${sc == null ? "<i>unmarked</i>" : band(sc)}</td>
+      <td><button data-mark="${a.id}">${sc == null ? "Mark" : "Review"}</button></td></tr>`; }).join("") + `</table>`;
 }
-function startSec(){
- const s=R.P.secs[R.i];R.secStart=Date.now();R.secEnd=Date.now()+s.min*60000;
- $('runTitle').textContent=R.P.title;$('runSec').textContent=`Section ${R.i+1} of ${R.P.secs.length}`;
- $('runMeta').textContent=`${s.name} · ${s.min} minutes · ${s.marks} marks`;$('runQs').textContent=s.q||'(no questions written for this section)';
- $('runNotes').value='';$('doneSec').textContent=R.i<R.P.secs.length-1?'Finish section':'Finish paper';
- clearInterval(tm);tm=setInterval(tick,250);tick();window.scrollTo(0,0);
+const score = a => a.parts.some(x => x.mark == null) ? null : a.parts.reduce((t, x) => t + x.mark, 0);
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.open) setup(b.dataset.open);
+  if (b.dataset.del && confirm("Remove this paper? Its attempts stay in the list.")) { store.set(K.custom, store.get(K.custom, []).filter(p => p.id !== b.dataset.del)); home(); }
+  if (b.dataset.mark) mark(b.dataset.mark);
+  if (b.dataset.q !== undefined) choose(+b.dataset.q);
+});
+
+/* ---------- custom papers ---------- */
+$("cAdd").onclick = () => {
+  const title = $("cTitle").value.trim(), m = +$("cMins").value;
+  const secs = []; let err = "";
+  for (const raw of $("cSpec").value.split("\n")) {
+    const l = raw.trim(); if (!l) continue;
+    let q = l.match(/^(Q\w*)\s*:\s*(.+)$/i);
+    if (q) { if (!secs.length) secs.push({name:"Questions", pick:0, qs:[]});
+      const ps = q[2].split(/[,\s]+/).filter(Boolean).map(Number);
+      if (ps.some(x => !(x > 0))) err = `Can't read the weights on "${l}".`;
+      secs[secs.length - 1].qs.push({n:q[1].toUpperCase(), p:ps}); continue; }
+    secs.push({name:l.replace(/\(choose 1\)/i, "").trim() || "Section", pick:/\(choose 1\)/i.test(l) ? 1 : 0, qs:[]});
+  }
+  if (!title) err = "Give the paper a title.";
+  if (!secs.length || secs.some(s => !s.qs.length)) err = err || "Every section needs at least one question line.";
+  const p = {id:"c" + Date.now(), custom:true, module:title.split(" ")[0] || "Paper", name:title.split(" ").slice(1).join(" ") || title, mins:m, paper:null, sol:null, sections:secs};
+  if (!err && Math.abs(totalWeight(p) - 100) > 0.01) err = `Weights add to ${totalWeight(p)}%, not 100%. Check them.`;
+  if (err) { $("cMsg").textContent = err; $("cMsg").className = "small red"; return; }
+  store.set(K.custom, store.get(K.custom, []).concat(p)); $("cMsg").textContent = "Added."; $("cMsg").className = "small green"; home();
+};
+
+/* ---------- setup ---------- */
+let P = null, L = null, timer = null, wake = null;
+function filesNote(p){
+  return (p.paper ? `Paper: <div class="file">${esc(BASE + p.paper)}</div>` : "Open your paper PDF.") +
+    (p.sol ? `Solution (only after you finish): <div class="file">${esc(BASE + p.sol)}</div>` : `<p>No solution file for this paper in your folders yet. Mark it once you get the indicative answers.</p>`);
+}
+function setup(id){
+  P = paperById(id);
+  $("sTitle").textContent = `${P.module}: ${P.name}`;
+  $("sMeta").textContent = `${P.mins} minutes. Don't open the PDF until you press Start.`;
+  $("sFiles").innerHTML = filesNote(P);
+  const use = P.mins - 10;
+  $("sTable").innerHTML = `<tr><th>Section</th><th>Questions</th><th class="num">Weight</th></tr>` + P.sections.map(s => {
+    const w = s.pick ? Math.max(...s.qs.map(q => q.p.reduce((a, b) => a + b, 0))) : s.qs.reduce((a, q) => a + q.p.reduce((x, y) => x + y, 0), 0);
+    return `<tr><td>${esc(s.name)}</td><td>${s.pick ? "Choose 1 of " + s.qs.map(q => q.n).join(", ") : s.qs.map(q => q.n).join(", ") + " (all)"}</td><td class="num">${fmtW(w)} ≈ ${Math.round(w / 100 * use)} min</td></tr>`;
+  }).join("");
+  show("setup");
+}
+$("back1").onclick = () => home();
+$("go").onclick = () => {
+  const usable = (P.mins - ($("reserve").checked ? 10 : 0)) * 60000;
+  L = {paper:P.id, t0:Date.now(), usable, beep:$("beep").checked, sec:0, q:0, part:0, choice:null, parts:[], pStart:Date.now(), beeped:false, done:false};
+  store.set(K.live, L); go();
+};
+function resume(live){ L = live; P = paperById(L.paper); if (!P) { store.set(K.live, null); return home(); } go(); }
+function go(){
+  show("sit"); $("tTitle").textContent = `${P.module.split(" ")[0]} ${P.name}`;
+  try { navigator.wakeLock && navigator.wakeLock.request("screen").then(w => wake = w).catch(() => {}); } catch (e) {}
+  clearInterval(timer); timer = setInterval(tick, 250); draw(); tick();
+}
+
+/* ---------- sitting ---------- */
+function curSec(){ return P.sections[L.sec]; }
+function curQ(){ const s = curSec(); if (!s) return null; return s.pick ? (L.choice == null ? null : s.qs[L.choice]) : s.qs[L.q]; }
+function budget(w){ return w / 100 * L.usable; }
+function draw(){
+  const s = curSec();
+  if (!s) return finish();
+  const q = curQ();
+  if (!q) {
+    $("sitBody").innerHTML = `<p class="partname">${esc(s.name)}: which question are you answering?</p><p class="muted">The clock is running. Pick as soon as you've decided.</p>
+      <div class="pick">${s.qs.map((x, i) => `<button data-q="${i}">${esc(x.n)}</button>`).join("")}</div>`;
+    return;
+  }
+  const w = q.p[L.part];
+  $("sitBody").innerHTML = `<p class="partname">${esc(s.name)}, ${esc(q.n)} part ${L.part + 1} of ${q.p.length} <span class="muted">(${fmtW(w)})</span></p>
+    <p class="muted">Budget ${mins(budget(w))} min</p>
+    <div class="big clock" id="pLeft"></div>
+    <div class="bar"><div id="pBar"></div></div>
+    <p><button class="main" id="next">Next part (Space)</button> <button id="stop">Stop the sit</button></p>
+    <p class="small muted" id="upNext"></p>`;
+  $("next").onclick = next; $("stop").onclick = () => { if (confirm("Stop now? Your times so far are kept and the remaining parts are marked as not attempted.")) finish(true); };
+  $("upNext").textContent = upNext();
+}
+function upNext(){
+  const s = curSec(), q = curQ();
+  if (L.part + 1 < q.p.length) return `Next: part ${L.part + 2} (${fmtW(q.p[L.part + 1])})`;
+  if (!s.pick && L.q + 1 < s.qs.length) return `Next: ${s.qs[L.q + 1].n}`;
+  const ns = P.sections[L.sec + 1];
+  return ns ? `Next: ${ns.name}` : "Last part.";
+}
+function choose(i){ L.choice = i; L.pStart = Date.now(); store.set(K.live, L); draw(); }
+function next(){
+  const s = curSec(), q = curQ(); if (!q) return;
+  const now = Date.now();
+  L.parts.push({label:`${s.name.replace("All questions", "").trim()} ${q.n}(${L.part + 1})`.trim(), w:q.p[L.part], ms:now - L.pStart, mark:null});
+  L.pStart = now; L.beeped = false;
+  if (L.part + 1 < q.p.length) L.part++;
+  else if (!s.pick && L.q + 1 < s.qs.length) { L.q++; L.part = 0; }
+  else { L.sec++; L.q = 0; L.part = 0; L.choice = null; }
+  store.set(K.live, L); draw();
 }
 function tick(){
- const left=(R.secEnd-Date.now())/1000;$('clock').textContent=left>=0?mmss(left):'-'+mmss(-left);
- $('clock').classList.toggle('warn',left<300&&left>=0);$('clock').classList.toggle('out',left<0);
- $('runHint').textContent=left<0?'Out of time. In the real exam your pen would be down.':left<300?'Five minutes left.':'Time keeps running if you leave the page.';
+  const now = Date.now(), left = P.mins * 60000 - (now - L.t0);
+  $("tLeft").textContent = mmss(left);
+  $("tLeft").className = "clock " + (left < 0 ? "red" : left < 600000 ? "amber" : "");
+  const planned = L.parts.reduce((t, x) => t + budget(x.w), 0), used = L.parts.reduce((t, x) => t + x.ms, 0);
+  const diff = used - planned;
+  $("tPace").innerHTML = L.parts.length ? (Math.abs(diff) < 30000 ? "On schedule" : `<span class="${diff > 0 ? "red" : "green"}">${mins(Math.abs(diff))} min ${diff > 0 ? "behind" : "ahead"}</span>`) : "";
+  const el = $("pLeft"); if (!el) return;
+  const q = curQ(), b = budget(q.p[L.part]), pl = b - (now - L.pStart);
+  el.textContent = mmss(pl);
+  el.className = "big clock " + (pl < 0 ? "red" : pl < b * 0.25 ? "amber" : "");
+  $("pBar").style.width = Math.min(100, (now - L.pStart) / b * 100) + "%";
+  $("pBar").style.background = pl < 0 ? "#c00" : "#111";
+  if (pl < 0 && L.beep && !L.beeped) { L.beeped = true; beep(); }
 }
-$('doneSec').onclick=()=>{
- R.notes[R.i]=$('runNotes').value;R.used[R.i]=(Date.now()-R.secStart)/1000;
- if(R.i<R.P.secs.length-1){R.i++;startSec();return;}
- clearInterval(tm);markView();
-};
+function beep(){ try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.value = .08; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .25); } catch (e) {} }
+addEventListener("keydown", e => {
+  if ($("sit").classList.contains("hide") || !L) return;
+  if ((e.key === " " || e.key.toLowerCase() === "n") && curQ()) { e.preventDefault(); next(); return; }
+  const s = curSec(); if (s && s.pick && L.choice == null && /^[1-9]$/.test(e.key) && +e.key <= s.qs.length) choose(+e.key - 1);
+});
+function finish(stopped){
+  clearInterval(timer); try { wake && wake.release(); } catch (e) {}
+  if (stopped) {
+    const s = curSec(), q = curQ();
+    if (q) { L.parts.push({label:`${s.name} ${q.n}(${L.part + 1})`, w:q.p[L.part], ms:Date.now() - L.pStart, mark:null}); }
+    // remaining weight not attempted
+    const done = L.parts.reduce((t, x) => t + x.w, 0), rest = totalWeight(P) - done;
+    if (rest > 0.01) L.parts.push({label:"Not attempted", w:rest, ms:0, mark:0});
+  }
+  const a = {id:"a" + Date.now(), paper:P.id, date:L.t0, total:Date.now() - L.t0, parts:L.parts};
+  store.set(K.att, store.get(K.att, []).concat(a)); store.set(K.live, null); L = null;
+  mark(a.id);
+}
 
-function markView(){
- show('mark');$('markTitle').textContent='Mark yourself: '+R.P.title;
- $('markList').innerHTML=R.P.secs.map((s,i)=>`<div style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><b>${esc(s.name)}</b><span class="mu">${mmss(R.used[i])} used of ${s.min}:00</span></div>
- <div class="side" style="margin-top:8px"><div><h2>Your answer</h2><pre>${esc(R.notes[i]||'(written on paper)')}</pre></div><div><h2>Model answer</h2><pre>${esc(s.a||'(no model answer saved)')}</pre></div></div>
- <div class="row" style="margin-top:10px"><label>Mark <input class="mk" type="number" min="0" max="${s.marks}" step="0.5" data-mk="${i}" inputmode="decimal"> / ${s.marks}</label></div></div>`).join('');
+/* ---------- marking ---------- */
+let A = null;
+function mark(id){
+  A = store.get(K.att, []).find(a => a.id === id); P = paperById(A.paper);
+  $("mTitle").textContent = P ? `${P.module}: ${P.name}` : A.paper;
+  $("mMeta").textContent = `Attempt: ${new Date(A.date).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})} · total time ${mins(A.total || A.parts.reduce((t, x) => t + x.ms, 0))} min`;
+  $("mFiles").innerHTML = P ? filesNote(P) : "";
+  const usable = P ? (P.mins - 10) * 60000 : 0;
+  $("mTable").innerHTML = `<tr><th>Part</th><th class="num">Weight</th><th class="num">Budget (min)</th><th class="num">Used (min)</th><th class="num">Mark</th></tr>` +
+    A.parts.map((x, i) => { const b = x.w / 100 * usable, over = x.ms - b;
+      return `<tr><td>${esc(x.label)}</td><td class="num">${fmtW(x.w)}</td><td class="num">${x.ms ? mins(b) : "–"}</td>
+      <td class="num ${x.ms && over > 60000 ? "red" : ""}">${x.ms ? mins(x.ms) : "–"}</td>
+      <td class="num"><input type="number" min="0" max="${x.w}" step="0.5" data-i="${i}" value="${x.mark ?? ""}" ${x.label === "Not attempted" ? "disabled" : ""}> / ${x.w}</td></tr>`; }).join("");
+  $("mTable").oninput = total; total(); show("mark");
 }
-$('markSave').onclick=()=>{
- const got=R.P.secs.map((s,i)=>Math.min(s.marks,Math.max(0,+(document.querySelector(`[data-mk="${i}"]`).value)||0)));
- const tot=R.P.secs.reduce((a,s)=>a+s.marks,0),sum=got.reduce((a,b)=>a+b,0),pct=tot?Math.round(sum/tot*100):0;
- const used=R.used.reduce((a,b)=>a+b,0),allowed=R.P.secs.reduce((a,s)=>a+s.min*60,0);
- D.attempts.push({pid:R.pid,title:R.P.title,d:Date.now(),pct,got,used,allowed});save();
- show('result');$('resTitle').textContent=R.P.title;$('resPct').textContent=pct+'%';$('resBand').textContent=band(pct);
- const over=R.P.secs.filter((s,i)=>R.used[i]>s.min*60).length;
- $('resStats').innerHTML=[[`${sum} / ${tot}`,'marks'],[mmss(used),'time used of '+mmss(allowed)],[over,'sections over time'],...R.P.secs.map((s,i)=>[`${got[i]} / ${s.marks}`,s.name])].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+function total(){
+  let t = 0, all = true;
+  document.querySelectorAll("#mTable input").forEach(inp => { const i = +inp.dataset.i, v = inp.value === "" ? null : Math.max(0, Math.min(A.parts[i].w, +inp.value)); A.parts[i].mark = A.parts[i].label === "Not attempted" ? 0 : v; if (A.parts[i].mark == null) all = false; else t += A.parts[i].mark; });
+  if (!all) { $("mTotal").textContent = `So far: ${t.toFixed(1)}%`; return; }
+  const leaks = A.parts.filter(x => x.ms && x.w).map(x => ({x, lost:x.w - x.mark})).sort((a, b) => b.lost - a.lost).slice(0, 3).filter(l => l.lost > 0);
+  $("mTotal").innerHTML = `<b>${t.toFixed(1)}%: ${band(t)}</b>` + (leaks.length ? `<br><span class="small">Most marks lost: ${leaks.map(l => `${esc(l.x.label)} (−${l.lost})`).join(", ")}</span>` : "");
+}
+function saveA(){ const at = store.get(K.att, []); const i = at.findIndex(a => a.id === A.id); at[i] = A; store.set(K.att, at); home(); }
+$("mSave").onclick = saveA; $("mLater").onclick = saveA;
+
+/* ---------- export / clear ---------- */
+$("csv").onclick = () => {
+  const rows = [["date","paper","part","weight","minutes_used","mark"]];
+  for (const a of store.get(K.att, [])) for (const x of a.parts) rows.push([new Date(a.date).toISOString(), a.paper, x.label, x.w, mins(x.ms), x.mark ?? ""]);
+  const blob = new Blob([rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n")], {type:"text/csv"});
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = "mock-exam-attempts.csv"; a.click(); URL.revokeObjectURL(u);
 };
-$('resHome').onclick=home;
+$("clear").onclick = () => { if (confirm("Delete every saved attempt? This can't be undone.")) { store.set(K.att, []); home(); } };
+
 home();
 </script>
 </body>
